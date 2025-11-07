@@ -1,8 +1,8 @@
-import express from "express";
-import { ApolloServer, gql } from "apollo-server-express";
-import mongoose from "mongoose";
-import Course from "./models/course.js";
-import Student from "./models/student.js";
+const express = require("express");
+const { ApolloServer, gql } = require("apollo-server-express");
+const mongoose = require("mongoose");
+const Course = require("./models/courses");
+const Student = require("./models/student");
 
 const typeDefs = gql`
   type Student {
@@ -119,14 +119,14 @@ const startServer = async () => {
     useNewUrlParser: true,
     useUnifiedTopology: true,
   });
-  console.log("✅ MongoDB Connected");
+  console.log(" MongoDB Connected");
 
   const app = express();
   const server = new ApolloServer({ typeDefs, resolvers });
   await server.start();
   server.applyMiddleware({ app, path: "/graphql" });
   app.listen(4000, () =>
-    console.log("🚀 Server ready at http://localhost:4000/graphql")
+    console.log(" Server ready at http://localhost:4000/graphql")
   );
 };
 
